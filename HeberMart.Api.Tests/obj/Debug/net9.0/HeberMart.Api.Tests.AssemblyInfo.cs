@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HeberMart.Api.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3721aadd6fa577b31c5c1ef3a9ed6d5b4992d125")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+811ff57db8af9a49e4f3e9c49788a5c62603b8c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("HeberMart.Api.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HeberMart.Api.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
