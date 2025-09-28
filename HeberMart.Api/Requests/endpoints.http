@@ -1,4 +1,4 @@
-### 0) Reset
+### 0) Reset only trasnactional data (Not item)
 GET http://localhost:5018/admin/reset
 
 
@@ -8,13 +8,14 @@ Content-Type: application/json
 
 
 {
-"sku": "SKU-100",
-"item_name": "Energy Drink",
+"sku": "SKU-1007",
+"item_name": "Non Sugar  Drink",
 "manufacturer": "Zap Co",
 "description": "250ml can",
 "shelf_price": 2.49,
 "tax_category_id": 1
 }
+
 
 
 ### 2) Create purchase with items
@@ -37,8 +38,8 @@ Content-Type: application/json
 
 {
 "sale_date": "2025-09-02",
-"cashreg_id": "1",
-"employee_id": 1,
+"cashreg_id": "Reg12",
+"employee_id": 3,
 "items": [
 { "sku": "SKU-100", "qty": 3, "price_each": 2.49, "sales_tax": 0.15 }]
 }

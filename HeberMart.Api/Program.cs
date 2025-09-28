@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 
 using HeberMart.Api.Data; 
-using HeberMart.Api.Endpoints; 
+using HeberMart.Api.Endpoints;
+using HeberMart.Api.Dtos;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,7 +27,8 @@ app.MapGet("/", () => "HeberMart API running");
 app.MapItemEndpoints();
 app.MapPurchaseEndpoints();
 app.MapSaleEndpoints();
-AdjustmentsEndpoints.MapInventoryEndpoints(app);
+app.MapInventoryReportEndpoints();
+app.MapCashRegisterEndpoints();
 app.MapAdminEndpoints();
 
 

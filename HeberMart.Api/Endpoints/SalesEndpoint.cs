@@ -21,7 +21,6 @@ if (req.items is null || req.items.Count == 0)
 return TypedResults.BadRequest("At least one sold item is required.");
 
 
-// Validate items exist
 var skus = req.items.Select(i => i.sku).Distinct().ToList();
 var items = await db.items.Where(i => skus.Contains(i.sku)).Select(i => i.sku).ToListAsync();
 var missing = skus.Except(items).ToList();
