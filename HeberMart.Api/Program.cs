@@ -28,6 +28,7 @@ app.MapItemEndpoints();
 app.MapPurchaseEndpoints();
 app.MapSaleEndpoints();
 app.MapInventoryReportEndpoints();
+app.MapInventoryEndpoints();
 app.MapCashRegisterEndpoints();
 app.MapAdminEndpoints();
 
