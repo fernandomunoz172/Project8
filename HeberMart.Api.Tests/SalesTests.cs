@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Shouldly;
 
 public class PurchasesTests : IntegrationTestBase
 {
