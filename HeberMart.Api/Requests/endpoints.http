@@ -1,0 +1,65 @@
+### 0) Reset
+GET http://localhost:5018/admin/reset
+
+
+### 1) Create item
+POST http://localhost:5018/items
+Content-Type: application/json
+
+
+{
+"sku": "SKU-100",
+"item_name": "Energy Drink",
+"manufacturer": "Zap Co",
+"description": "250ml can",
+"shelf_price": 2.49,
+"tax_category_id": 1
+}
+
+
+### 2) Create purchase with items
+POST http://localhost:5018/purchases
+Content-Type: application/json
+
+{
+"vendor_id": 1,
+"purchase_date": "2025-09-01",
+"delivery_charge": 12.50,
+"items": [
+{ "sku": "SKU-100", "qty": 120, "price_each": 1.10 }
+]
+}
+
+
+### 3) Create sale with items
+POST http://localhost:5018/sales
+Content-Type: application/json
+
+{
+"sale_date": "2025-09-02",
+"cashreg_id": "1",
+"employee_id": 1,
+"items": [
+{ "sku": "SKU-100", "qty": 3, "price_each": 2.49, "sales_tax": 0.15 }]
+}
+
+
+### 4) Inventory adjustment
+POST http://localhost:5018/inventory/adjust
+Content-Type: application/json
+
+
+{
+"adjust_date": "2025-09-02",
+"sku": "SKU-100",
+"adjustment_qty": -2,
+"comment": "Spillage"
+}
+
+
+### 5) Get item by SKU
+GET http://localhost:5018/items/SKU-100
+
+
+### 6) Inventory report
+GET http://localhost:5018/inventory/report
