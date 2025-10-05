@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\HeberMart.Web.props" />
+</Project>

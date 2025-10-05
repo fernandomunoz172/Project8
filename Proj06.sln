@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HeberMart.Api", "HeberMart.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HeberMart.Api.Tests", "HeberMart.Api.Tests\HeberMart.Api.Tests.csproj", "{D7390B56-3E7E-4E92-AF61-F76C72A73850}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HeberMart.Web", "HeberMart.Web\HeberMart.Web.csproj", "{FB6BD5D2-5BAA-4DAD-9DAD-8A8C1F21F4CB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{D7390B56-3E7E-4E92-AF61-F76C72A73850}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D7390B56-3E7E-4E92-AF61-F76C72A73850}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D7390B56-3E7E-4E92-AF61-F76C72A73850}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB6BD5D2-5BAA-4DAD-9DAD-8A8C1F21F4CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB6BD5D2-5BAA-4DAD-9DAD-8A8C1F21F4CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB6BD5D2-5BAA-4DAD-9DAD-8A8C1F21F4CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB6BD5D2-5BAA-4DAD-9DAD-8A8C1F21F4CB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

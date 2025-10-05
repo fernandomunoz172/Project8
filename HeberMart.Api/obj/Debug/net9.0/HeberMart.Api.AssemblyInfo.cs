@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HeberMart.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7398fd0f0133f413453f8811d7cc10258ef69889")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a91346b31a1cff277fbd9426d50f230ea223e3ad")]
 [assembly: System.Reflection.AssemblyProductAttribute("HeberMart.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HeberMart.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

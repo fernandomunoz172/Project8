@@ -1,0 +1,183 @@
+@page "/inventory"
+@using HeberMart.Web.Services
+@using HeberMart.Web.Models
+@inject InventoryApi Api
+@rendermode InteractiveServer
+
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <h1 class="display-6 mb-1">Inventory</h1>
+      <p class="text-secondary mb-0">
+        @(_report is null ? "Loading…" 
+          : $"Generated {_report.GeneratedUtc.ToLocalTime():g}")
+      </p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary px-3" @onclick="() => ShowAdd = true">
+        <span class="me-1" aria-hidden="true">＋</span> Add Item
+      </button>
+      <button class="btn btn-outline-secondary" @onclick="Refresh" disabled="@loading">
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  @if (error is not null)
+  {
+    <div class="alert alert-danger" role="alert">
+      <strong>Oops.</strong> @error
+    </div>
+  }
+  else if (loading)
+  {
+    <div class="d-flex align-items-center gap-3">
+      <div class="spinner-border" role="status" aria-label="Loading"></div>
+      <span class="text-secondary">Fetching latest inventory…</span>
+    </div>
+  }
+  else if (_report?.Items is null || _report.Items.Count == 0)
+  {
+    <div class="alert alert-warning" role="alert">No items found.</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">SKU</th>
+            <th scope="col">Name</th>
+            <th scope="col" class="text-end">Shelf Price</th>
+            <th scope="col" class="text-end">On Hand</th>
+            <th scope="col" class="text-end">Avg Purchase</th>
+            <th scope="col" class="text-end">Avg Sale</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var r in _report!.Items.OrderBy(x => x.Sku))
+          {
+            <tr>
+              <td class="fw-medium">@r.Sku</td>
+              <td>@r.ItemName</td>
+              <td class="text-end">@r.ShelfPrice.ToString("C")</td>
+              <td class="text-end">@r.OnHand</td>
+              <td class="text-end">@r.AvgPurchasePrice.ToString("C")</td>
+              <td class="text-end">@r.AvgSalePrice.ToString("C")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- Modal -->
+@if (ShowAdd)
+{
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="addItemTitle">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="addItemTitle" class="h5 modal-title">Add Item</h2>
+          <button class="btn-close" @onclick="Close" aria-label="Close"></button>
+        </div>
+
+        <EditForm Model="Form" OnValidSubmit="Submit" class="modal-body" >
+          <DataAnnotationsValidator />
+          <ValidationSummary class="mb-3" />
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label class="form-label">SKU</label>
+              <InputText class="form-control" @bind-Value="Form.sku" />
+              <ValidationMessage For="@(()=> Form.sku)" />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Name</label>
+              <InputText class="form-control" @bind-Value="Form.item_name" />
+              <ValidationMessage For="@(()=> Form.item_name)" />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Shelf Price</label>
+              <InputNumber class="form-control" @bind-Value="Form.shelf_price" />
+              <ValidationMessage For="@(()=> Form.shelf_price)" />
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Manufacturer (optional)</label>
+              <InputText class="form-control" @bind-Value="Form.manufacturer" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description (optional)</label>
+              <InputTextArea class="form-control" @bind-Value="Form.description" rows="3" />
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline-secondary" @onclick="Close">Cancel</button>
+            <button type="submit" class="btn btn-primary" disabled="@posting">
+              @(posting ? "Saving…" : "Save Item")
+            </button>
+          </div>
+        </EditForm>
+      </div>
+    </div>
+  </div>
+}
+
+@code {
+    InventoryReport? _report;
+    bool loading = true;
+    string? error;
+
+    // modal/form state
+    bool ShowAdd;
+    bool posting;
+    CreateItemRequest Form = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        
+        await Load();
+    }
+
+    private async Task Load()
+    {
+        error = null;
+        loading = true;
+        try { _report = await Api.GetInventoryReport(); }
+        catch (Exception ex) { error = ex.Message; }
+        finally { loading = false; StateHasChanged(); }
+    }
+
+    private Task Refresh() => Load();
+
+    private void Close()
+    {
+        ShowAdd = false;
+        Form = new();
+       
+    }
+
+    private async Task Submit()
+    {
+        if (posting) return;
+        posting = true;
+        try
+        {
+            await Api.CreateItem(Form);
+            Close();
+            await Load(); // refresh table
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            posting = false;
+        }
+    }
+}

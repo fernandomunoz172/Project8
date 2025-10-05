@@ -1,0 +1,29 @@
+﻿@inherits LayoutComponentBase
+<header class="navbar navbar-expand-md navbar-light bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="/">HeberMart</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainnav" aria-controls="mainnav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <nav id="mainnav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <NavLink class="nav-link" href="/inventory" Match="NavLinkMatch.All">Inventory</NavLink>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="min-vh-100">
+  @Body
+</main>
+
+<footer class="border-top text-secondary py-3">
+  <div class="container small d-flex justify-content-between">
+    <span>© @DateTime.Now.Year HeberMart</span>
+    <span>Blazor Server • Bootstrap 5</span>
+  </div>
+</footer>
