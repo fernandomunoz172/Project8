@@ -38,7 +38,7 @@ public class SalesTests : IntegrationTestBase
             sale_date = "2025-09-02",
             cashreg_id = "Reg12",
             employee_id = 3,
-            items = new[] {   // 👈 make sure matches your DTO: items or sold_items
+            items = new[] {   
             new { sku = "SKU-3001", qty = 2, price_each = 1.20m, sales_tax = 0.10m }
         }
         };
